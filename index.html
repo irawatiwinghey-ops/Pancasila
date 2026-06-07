@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sila: Jejak Lahirnya Pancasila</title>
+    <style>
+        /* --- PALET WARNA BIRU PASTEL & MODERN --- */
+        :root {
+            --bg-pastel: #f1f5f9;       
+            --blue-light: #e2e8f0;      
+            --blue-medium: #cbd5e1;     
+            --blue-accent: #64748b;     
+            --blue-deep: #0f172a;       
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-pastel);
+            color: var(--blue-deep);
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND DEKORASI ABSTRAK --- */
+        .blob-bg {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--blue-medium) 0%, rgba(255,255,255,0) 70%);
+            top: -200px;
+            right: -100px;
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(40px);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(12px);
+            background: rgba(241, 245, 249, 0.8);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue-deep);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--blue-deep);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-left: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--blue-accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- BERANDA (HERO SECTION) --- */
+        .hero {
+            padding: 4rem 8% 8rem 8%;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .hero-text .tagline {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--blue-accent);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            border-bottom: 2px solid var(--blue-medium);
+            padding-bottom: 0.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            line-height: 1.05;
+            font-weight: 800;
+            color: var(--blue-deep);
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-text h1 span {
+            color: var(--blue-accent);
+            display: block;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 0px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--blue-deep);
+            opacity: 0.9;
+            max-width: 540px;
+            line-height: 1.8;
+            font-weight: 400;
+            border-left: 3px solid var(--blue-accent);
+            padding-left: 1.5rem;
+        }
+
+        /* Wadah Gambar Beranda */
+        .hero-image-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            background-color: var(--blue-light); /* fallback saat gambar loading */
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Gambar akan terpotong rapi memenuhi wadah */
+            display: block;
+        }
+
+        /* --- SECTION TITLE --- */
+        .section-header {
+            padding: 0 8%;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            color: var(--blue-accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- TOPIK 1: KRONOLOGI --- */
+        .grid-timeline {
+            padding: 0 8% 6rem 8%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .grid-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(30, 41, 59, 0.03);
+            transition: transform 0.4s ease;
+            position: relative;
+        }
+
+        .grid-card:nth-child(even) {
+            transform: translateY(30px);
+            background: var(--blue-light);
+        }
+
+        .grid-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .card-num {
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(92, 143, 194, 0.2);
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+        }
+
+        .card-date {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--blue-accent);
+            margin-bottom: 1rem;
+        }
+
+        .grid-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* --- TOPIK 2: ANATOMI LAMBANG --- */
+        .anatomy-section {
+            background: var(--white);
+            padding: 6rem 8%;
+            margin: 4rem 0;
+            border-radius: 60px;
+        }
+
+        .anatomy-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* Wadah Gambar Filosofi */
+        .anatomy-image-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.05);
+            background-color: var(--bg-pastel);
+        }
+
+        .anatomy-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .anatomy-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .anatomy-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--blue-accent);
+        }
+
+        /* --- TOPIK 3: RELEVANSI MODERN --- */
+        .modern-section {
+            padding: 4rem 8% 8rem 8%;
+        }
+
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.6);
+            padding: 4rem;
+            border-radius: 40px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .glass-panel h3 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+        }
+
+        .tabs-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .tab-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--blue-accent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--blue-deep);
+            color: var(--white);
+            padding: 4rem 8%;
+            border-radius: 40px 40px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .grid-timeline { grid-template-columns: 1fr 1fr; }
+            .grid-card:nth-child(even) { transform: none; }
+            .hero { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+            .hero-text p { margin: 0 auto; text-align: left; }
+            .anatomy-container, .glass-panel { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .grid-timeline { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 3rem; }
+            .anatomy-list { grid-template-columns: 1fr; }
+            nav .nav-links { display: none; }
+            .hero-image-container, .anatomy-image-container { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob-bg"></div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">SILA.</div>
+        <div class="nav-links">
+            <a href="#kronologi">Kronologi</a>
+            <a href="#anatomi">Anatomi Lambang</a>
+            <a href="#modern">Era Digital</a>
+        </div>
+    </nav>
+
+    <!-- BERANDA (HERO SECTION) -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="tagline">1 Juni 1945 — 1 Juni 2026</span>
+            <h1>Satu Rasa, <span>Satu Fondasi Bangsa.</span></h1>
+            <p>Pancasila bukan sekadar teks sejarah. Ia adalah kalimat majemuk yang menyatukan perbedaan, kompas moral yang menuntun arah peradaban Indonesia lintas generasi.</p>
+        </div>
+        <!-- PENGGANTIAN GAMBAR BERANDA -->
+        <div class="hero-image-container">
+            <img src="beranda.jpg" alt="Ilustrasi Beranda Pancasila">
+        </div>
+    </section>
+
+    <!-- KRONOLOGI SEJARAH -->
+    <section id="kronologi">
+        <div class="section-header">
+            <p>Saksi Garis Waktu</p>
+            <h2>Kronologi Piagam</h2>
+        </div>
+        
+        <div class="grid-timeline">
+            <div class="grid-card">
+                <div class="card-num">01</div>
+                <div class="card-date">29 Mei 1945</div>
+                <h3>Formulasi Gagasan</h3>
+                <p>Sidang pertama BPUPKI resmi dibuka. Tokoh bangsa mulai merumuskan fundamen dasar negara guna menyambut kemerdekaan yang kian dekat.</p>
+            </div>
+
+            <div class="grid-card">
+                <div class="card-num">02</div>
+                <div class="card-date">1 Juni 1945</div>
+                <h3>Lahirnya Pancasila</h3>
+                <p>Ir. Soekarno menyampaikan pidato monumental mengenai lima dasar negara yang ia sebut Pancasila. Gagasan ini disetujui secara bulat oleh para anggota sidang.</p>
+            </div>
+
+            <div class="grid-card">
+                <div class="card-num">03</div>
+                <div class="card-date">22 Juni 1945</div>
+                <h3>Konsensus Bersama</h3>
+                <p>Panitia Sembilan berhasil menyusun Piagam Jakarta, sebuah dokumen penting yang mengukuhkan posisi Pancasila dalam piagam konstitusi dasar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANATOMI LAMBANG -->
+    <section class="anatomy-section" id="anatomi">
+        <div class="anatomy-container">
+            <!-- PENGGANTIAN GAMBAR FILOSOFI -->
+            <div class="anatomy-image-container">
+                <img src="filosofi.jpg" alt="Ilustrasi Filosofi Garuda Pancasila">
+            </div>
+            <div>
+                <div class="section-header" style="padding: 0; margin-bottom: 2rem;">
+                    <p>Semiotika Lambang</p>
+                    <h2>Struktur Garuda</h2>
+                </div>
+                <div class="anatomy-list">
+                    <div class="anatomy-item">
+                        <h4>17 Helai Sayap</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.8;">Simbol tanggal proklamasi kemerdekaan, mencerminkan semangat kepakan sayap menuju kedaulatan bangsa.</p>
+                    </div>
+                    <div class="anatomy-item">
+                        <h4>8 Helai Ekor</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.8;">Merepresentasikan bulan Agustus, penanda waktu sejarah baru Indonesia dimulai.</p>
+                    </div>
+                    <div class="anatomy-item">
+                        <h4>45 Helai Leher</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.8;">Menunjukkan tahun 1945, melambangkan keteguhan dan harga diri bangsa yang merdeka.</p>
+                    </div>
+                    <div class="anatomy-item">
+                        <h4>Pita Semboyan</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.8;">Cengkeraman kuat pada "Bhinneka Tunggal Ika", ikrar persatuan di atas kemajemukan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELEVANSI MODERN -->
+    <section class="modern-section" id="modern">
+        <div class="glass-panel">
+            <div>
+                <span style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: var(--blue-accent); font-weight: 700;">Relevansi Kontemporer</span>
+                <h3 style="margin-top: 0.5rem;">Pancasila di Era Digital</h3>
+            </div>
+            <div class="tabs-container">
+                <div class="tab-item">
+                    <strong style="display: block; margin-bottom: 0.5rem; color: var(--blue-accent);">Etika Ruang Siber</strong>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">Penerapan nilai kemanusiaan yang adil dan beradab dalam berkomunikasi serta berinteraksi di media sosial.</p>
+                </div>
+                <div class="tab-item">
+                    <strong style="display: block; margin-bottom: 0.5rem; color: var(--blue-accent);">Integrasi Informasi</strong>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">Menjaga persatuan bangsa dari ancaman polarisasi digital dengan menyaring kebenaran informasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">SILA.</div>
+        <p>&copy; 2026 Edukasi Sejarah Digital Indonesia.</p>
+    </footer>
+
+</body>
+</html>
